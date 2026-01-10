@@ -1,0 +1,58 @@
+# Pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# Analysis outputs
+qc_reports/
+multiqc_output/
+alignment_output/
+analysis_results/
+*.html
+*.png
+*.pdf
+
+# Data files (typically large, should be downloaded separately)
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.sam
+*.h5
+*.h5ad
+
+# R specific
+.Rhistory
+.RData
+.Rproj.user
+*.Rproj
+
+# Python specific
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# System files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
