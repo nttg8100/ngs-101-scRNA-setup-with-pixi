@@ -1,11 +1,11 @@
 [workspace]
 channels = ["conda-forge", "bioconda"]
 name = "scrna-seq-analysis"
-platforms = ["linux-64", "osx-arm64"]
+platforms = ["linux-64"]
 version = "0.1.0"
 
 [tasks]
-clean-cache = "rm -rf ~/.cache/rattler"
+download_SRA = { cmd = "prefetch $SRR_ID && fasterq-dump $SRR_ID --split-files --threads 8", env = { SRR_ID = "SRR123456" } }
 
 [dependencies]
 
@@ -15,92 +15,34 @@ fastqc = "*"
 multiqc = "*"
 samtools = "*"
 
-[feature.part1-feature.tasks]
-download-sra = "prefetch $SRR_ID && fasterq-dump $SRR_ID --split-files --threads 8"
-qc-fastq = "fastqc *.fastq.gz -o qc_reports -t 8"
-multiqc-report = "multiqc qc_reports -o multiqc_output"
-
 [feature.part2-feature.dependencies]
 r-base = "*"
-r-seurat = "*"
+r-seurat = ">=5.4.0,<6"
+r-seuratobject = ">=5.3.0,<6"
 bioconductor-scater = ">=1.34.1,<2"
 bioconductor-singlecellexperiment = ">=1.28.0,<2"
 bioconductor-scdblfinder = ">=1.23.4,<2"
+bioconductor-dropletutils = ">=1.26.0,<2"
 r-soupx = ">=1.6.2,<2"
 r-fnn = ">=1.1.4.1,<2"
 r-cluster = ">=2.1.8.1,<3"
 r-reshape2 = ">=1.4.5,<2"
 r-dplyr = ">=1.1.4,<2"
 
-[feature.part2-feature.target.linux-64.dependencies]
-bioconductor-dropletutils = ">=1.26.0,<2"
-
-[feature.part2-feature.tasks]
-start-r-qc = "R"
-install-dropletutils = """
-  Rscript -e '
-  if (!require("BiocManager", quietly = TRUE))
-    install.packages("BiocManager", repos = "https://cloud.r-project.org")
-  BiocManager::install("DropletUtils")
-  '
-"""
-
 [feature.part3-feature.dependencies]
-r-harmony = "*"
-r-ggplot2 = ">=4.0.1,<5"
-r-patchwork = ">=1.3.2,<2"
-r-ggalluvial = ">=0.12.5,<0.13"
-r-viridis = ">=0.6.5,<0.7"
-r-rcolorbrewer = ">=1.1_3,<2"
-r-ggrepel = ">=0.9.6,<0.10"
-
-[feature.part3-feature.target.linux-64.dependencies]
-bioconductor-batchelor = { channel = "bioconda" }
-
-[feature.part3-feature.tasks]
-start-r-integration = "R"
-install-batchelor = """
-  Rscript -e '
-  if (!require("BiocManager", quietly = TRUE))
-    install.packages("BiocManager", repos = "https://cloud.r-project.org")
-  BiocManager::install("batchelor")
-  '
-"""
+r-ggplot2 = "*"
+r-patchwork = "*"
+r-ggalluvial = "*"
+r-viridis = "*"
+r-rcolorbrewer = "*"
+r-ggrepel = "*"
+r-harmony = ">=1.2.4,<2"
 
 [feature.part4-feature.dependencies]
-r-hgnchelper = ">=0.8.15,<0.9"
-r-openxlsx = ">=4.2.8.1,<5"
-
-[feature.part4-feature.target.linux-64.dependencies]
 bioconductor-singler = "*"
 bioconductor-celldex = "*"
-
-[feature.part4-feature.tasks]
-start-r-annotation = "R"
-install-singler = """
-  Rscript -e '
-  if (!require("BiocManager", quietly = TRUE))
-    install.packages("BiocManager", repos = "https://cloud.r-project.org")
-  BiocManager::install("SingleR")
-  '
-"""
-
-install-celldex = """
-  Rscript -e '
-  if (!require("BiocManager", quietly = TRUE))
-    install.packages("BiocManager", repos = "https://cloud.r-project.org")
-  BiocManager::install("celldex")
-  '
-"""
-
-# Install scCATCH from GitHub (not available in conda or CRAN)
-install-sccatch = """
-  Rscript -e '
-  if (!require("devtools", quietly = TRUE))
-    install.packages("devtools", repos = "https://cloud.r-project.org")
-  devtools::install_github("ZJUFanLab/scCATCH")
-  '
-"""
+r-hgnchelper = ">=0.8.15,<0.9"
+r-openxlsx = ">=4.2.8.1,<5"
 
 [environments]
 part1 = ["part1-feature"]
